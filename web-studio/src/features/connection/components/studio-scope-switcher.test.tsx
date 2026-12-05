@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { StudioScopeSwitcher } from '#/features/connection/components/studio-scope-switcher'
+import { hasStudioAccountScope } from '#/features/connection/lib/studio-mode'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
   cleanup,
@@ -400,13 +401,10 @@ it('keeps Account creation in the management selector', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'create' }))
   expect(await screen.findByRole('dialog')).toBeTruthy()
 })
-it.each([
-  '/admin/configuration/server',
-  '/admin/configuration/server/',
-] as const)(
+it.each(['/admin/configuration/server', '/admin/configuration/server/'])(
   'omits Account and User controls and directory queries when the page has no Account scope: %s',
   (path) => {
-    mount(path, false)
+    mount('/admin/settings', hasStudioAccountScope(path))
     expect(
       screen.getByRole('button', { name: 'connections.switch' }),
     ).toBeTruthy()

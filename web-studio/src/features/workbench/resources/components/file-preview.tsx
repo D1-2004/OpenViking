@@ -64,6 +64,8 @@ const LazyMermaidDiagram = lazy(() =>
   ),
 )
 
+const KnowledgeGraph = lazy(() => import('./knowledge-graph'))
+
 const languageLoaders: Partial<
   Record<
     string,
@@ -777,6 +779,16 @@ function MarkdownCode({
 function MarkdownPre({ children }: ComponentProps<'pre'>) {
   const child =
     Array.isArray(children) && children.length === 1 ? children[0] : children
+  if (
+    isValidElement<{ className?: string; children?: ReactNode }>(child) &&
+    normalizeMarkdownLanguage(child.props.className) === 'ov-knowledge-graph'
+  ) {
+    return (
+      <Suspense>
+        <KnowledgeGraph content={textFromReactNode(child.props.children)} />
+      </Suspense>
+    )
+  }
   if (
     isValidElement<{ className?: string; children?: ReactNode }>(child) &&
     normalizeMarkdownLanguage(child.props.className) === 'mermaid'

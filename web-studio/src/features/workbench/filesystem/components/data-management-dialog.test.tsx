@@ -122,20 +122,20 @@ it('keeps the selected OVPack file while switching between import and export', a
   expect(screen.getByRole('button', { name: 'exportAction' })).toBeTruthy()
   await user.click(screen.getByRole('tab', { name: 'importTab' }))
   const importButton = screen.getByRole('button', { name: 'importAction' })
-  expect(importButton.disabled).toBe(true)
+  expect(importButton).toHaveProperty('disabled', true)
   expect(screen.getByText('chooseFile')).toBeTruthy()
 
   await user.upload(
     screen.getByLabelText('chooseFile'),
     new File(['sample'], 'project.ovpack', { type: 'application/zip' }),
   )
-  expect(importButton.disabled).toBe(false)
+  expect(importButton).toHaveProperty('disabled', false)
   expect(screen.getByText('project.ovpack')).toBeTruthy()
   expect(screen.getByText('changeFile')).toBeTruthy()
 
   await user.click(screen.getByRole('tab', { name: 'exportTab' }))
   await user.click(screen.getByRole('tab', { name: 'importTab' }))
-  expect(importButton.disabled).toBe(false)
+  expect(importButton).toHaveProperty('disabled', false)
   expect(screen.getByLabelText('chooseFile')).toHaveProperty(
     'files',
     expect.objectContaining({ length: 1 }),

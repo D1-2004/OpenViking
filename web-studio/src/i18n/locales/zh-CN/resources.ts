@@ -399,6 +399,15 @@ const resources = {
       },
     },
     filePreview: {
+      graph: {
+        title: '完整知识图谱',
+        entities: '个实体',
+        relations: '条关系',
+        choose: '选择实体',
+        wiki: '相关 Wiki',
+        sources: '原文与关系证据',
+        neighbors: '相邻实体与关系',
+      },
       editFailed: '无法读取完整文件用于编辑。',
       saveFailed: '文件保存失败。',
       directoryLevels: {

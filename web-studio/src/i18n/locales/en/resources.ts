@@ -420,6 +420,15 @@ const resources = {
       },
     },
     filePreview: {
+      graph: {
+        title: 'Knowledge graph',
+        entities: 'entities',
+        relations: 'relations',
+        choose: 'Select entity',
+        wiki: 'Related Wiki',
+        sources: 'Sources and evidence',
+        neighbors: 'Connected entities and relations',
+      },
       editFailed: 'Unable to load the complete file for editing.',
       saveFailed: 'Unable to save the file.',
       directoryLevels: {
