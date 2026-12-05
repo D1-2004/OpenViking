@@ -5,10 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { createOvClient } from '#/shared/api/ov-client/client'
 
 function readRequestHeader(config: AxiosRequestConfig, name: string): string {
-  const headers = config.headers as
-    | { get?: (headerName: string) => unknown }
-    | Record<string, unknown>
-    | undefined
+  const headers = config.headers
   if (!headers) {
     return ''
   }

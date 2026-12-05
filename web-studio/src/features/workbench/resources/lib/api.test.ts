@@ -21,7 +21,7 @@ const {
   postResourcesMvMock: vi.fn(),
 }))
 
-vi.mock('#/shared/api/ov-client/index', async (importOriginal) => {
+vi.mock(import('#/shared/api/ov-client/index'), async (importOriginal) => {
   const original = await importOriginal()
   return {
     ...original,

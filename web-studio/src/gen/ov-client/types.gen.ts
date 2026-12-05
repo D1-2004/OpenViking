@@ -360,7 +360,20 @@ export type ExportRequest = {
  *
  * Request model for find.
  */
+export type WaitRequest = {
+    timeout?: number | null;
+    scope?: 'account' | 'runtime' | null;
+};
+
+export type CpRequest = {
+    from_uri: string;
+    to_uri: string;
+    recursive?: boolean;
+};
+
 export type FindRequest = {
+    tags?: Array<string> | null;
+    context_type?: string | Array<string> | null;
     /**
      * Query
      */
@@ -604,6 +617,8 @@ export type RestoreRequest = {
  * Request model for search with session.
  */
 export type SearchRequest = {
+    tags?: Array<string> | null;
+    context_type?: string | Array<string> | null;
     /**
      * Query
      */

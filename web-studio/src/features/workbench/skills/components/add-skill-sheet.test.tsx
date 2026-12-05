@@ -22,8 +22,8 @@ it('clears a previous draft whenever the drawer is reopened', () => {
   expect(
     screen.getByRole('textbox', {
       name: 'add.content',
-    }).value,
-  ).toBe('')
+    }),
+  ).toHaveProperty('value', '')
 })
 
 it('removes an uploaded file and allows choosing another', async () => {
@@ -35,14 +35,14 @@ it('removes an uploaded file and allows choosing another', async () => {
   expect(
     screen.getByRole('textbox', {
       name: 'add.content',
-    }).value,
-  ).toBe('first')
+    }),
+  ).toHaveProperty('value', 'first')
   fireEvent.click(screen.getByRole('button', { name: /add.removeFile/ }))
   expect(
     screen.getByRole('textbox', {
       name: 'add.content',
-    }).value,
-  ).toBe('')
+    }),
+  ).toHaveProperty('value', '')
   const second = new File(['second'], 'second.md', { type: 'text/markdown' })
   second.text = vi.fn().mockResolvedValue('second')
   await act(async () =>
@@ -51,6 +51,6 @@ it('removes an uploaded file and allows choosing another', async () => {
   expect(
     screen.getByRole('textbox', {
       name: 'add.content',
-    }).value,
-  ).toBe('second')
+    }),
+  ).toHaveProperty('value', 'second')
 })

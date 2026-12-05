@@ -471,7 +471,7 @@ describe('useChat event timeline', () => {
           persistMessages: false,
           sessionId: 'session-1',
         }),
-      { initialProps: { initialMessages: [] } },
+      { initialProps: { initialMessages: [] as ReturnType<typeof textMessage>[] } },
     )
 
     let sendPromise!: Promise<void>
@@ -522,7 +522,7 @@ describe('useChat event timeline', () => {
           persistMessages: false,
           sessionId: 'session-1',
         }),
-      { initialProps: { initialMessages: undefined as Message[] | undefined } },
+      { initialProps: { initialMessages: undefined as ReturnType<typeof textMessage>[] | undefined } },
     )
 
     await act(async () => {

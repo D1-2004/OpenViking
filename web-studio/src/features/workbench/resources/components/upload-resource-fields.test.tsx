@@ -9,6 +9,8 @@ import {
 } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { createInstance } from 'i18next'
+
 import type { SelectedUploadFile } from '#/features/workbench/resources/components/upload-resource-fields'
 import { UploadResourceFields } from '#/features/workbench/resources/components/upload-resource-fields'
 import { MAX_UPLOAD_FILES } from '#/features/workbench/resources/lib/upload'
@@ -41,6 +43,10 @@ vi.mock('sonner', () => ({
   toast: Object.assign(mocks.toast, { error: vi.fn() }),
 }))
 
+const i18n = createInstance()
+void i18n.init({ lng: 'cimode', resources: {} })
+const t = i18n.getFixedT(null, 'addResource')
+
 afterEach(() => {
   cleanup()
   mocks.onDrop = null
@@ -57,7 +63,7 @@ describe('UploadResourceFields', () => {
         onFilesChange={(update) => {
           current = typeof update === 'function' ? update(current) : update
         }}
-        t={(key) => key}
+        t={t}
       />,
     )
 
@@ -91,7 +97,7 @@ describe('UploadResourceFields', () => {
         onFilesChange={(update) => {
           current = typeof update === 'function' ? update(current) : update
         }}
-        t={(key) => key}
+        t={t}
       />,
     )
 
@@ -119,7 +125,7 @@ describe('UploadResourceFields', () => {
         onFilesChange={(update) => {
           current = typeof update === 'function' ? update(current) : update
         }}
-        t={(key) => key}
+        t={t}
       />,
     )
 
