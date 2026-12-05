@@ -1,1 +1,1 @@
-../../../openviking/system_assets/compile/example-skills/knowledge-graph/SKILL.md
+../../../../openviking/system_assets/compile/example-skills/knowledge-graph/SKILL.md
