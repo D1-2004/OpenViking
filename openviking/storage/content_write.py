@@ -125,6 +125,7 @@ _CREATE_ALLOWED_EXTENSIONS = frozenset(
         ".md",
         ".txt",
         ".json",
+        ".jsonl",
         ".yaml",
         ".yml",
         ".toml",
